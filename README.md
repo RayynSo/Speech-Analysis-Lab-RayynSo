@@ -1,24 +1,8 @@
 # Speech Analysis Lab
 
 A MATLAB research and teaching workbench for speech signal processing.
-MATLAB
 
-R2025b
-
-
-Methods
-
-29
-
-
-Version
-
-1.0.0
-
-
-Platform
-
-Windows tested
+**MATLAB:R2025b:Methods:29:Version:1.0.0:Platform:Windows tested**
 
 
 
