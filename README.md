@@ -1,283 +1,156 @@
-# OpenHantek6022
-[![GitHub CI](https://github.com/OpenHantek/OpenHantek6022/actions/workflows/build.yml/badge.svg)](https://github.com/OpenHantek/OpenHantek6022/actions/workflows/build.yml)
-[![Stability: Active](https://masterminds.github.io/stability/active.svg)](https://masterminds.github.io/stability/active.html)
-[![Downloads total](https://img.shields.io/github/downloads/OpenHantek/OpenHantek6022/total?color=blue)](https://github.com/OpenHantek/OpenHantek6022/releases)
+# Speech Analysis Lab
 
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/OpenHantek/OpenHantek6022)](https://github.com/OpenHantek/OpenHantek6022/releases/latest)
-[![GitHub Release Date](https://img.shields.io/github/release-date/OpenHantek/OpenHantek6022?color=blue)](https://github.com/OpenHantek/OpenHantek6022/releases/latest)
-[![Downloads of latest release](https://img.shields.io/github/downloads/OpenHantek/OpenHantek6022/latest/total?color=blue)](https://github.com/OpenHantek/OpenHantek6022/releases/latest)
+A MATLAB research and teaching workbench for speech signal processing.
+MATLAB
 
-[![GitHub commits since latest release](https://img.shields.io/github/commits-since/OpenHantek/OpenHantek6022/latest?color=lightblue)](https://github.com/OpenHantek/OpenHantek6022/commits/main)
-[![Downloads of latest devdrop](https://img.shields.io/github/downloads/OpenHantek/OpenHantek6022/devdrop/total?color=lightblue)](https://github.com/OpenHantek/OpenHantek6022/releases/tag/devdrop)
+R2025b
 
 
-OpenHantek6022 is a free software for **Hantek DSO6022** USB digital signal oscilloscopes that is actively developed on
-[github.com/OpenHantek/OpenHantek6022](https://github.com/OpenHantek/OpenHantek6022) - but only for Hantek 6022BE/BL and compatible scopes (Voltcraft, Darkwire, Protek, Acetech, etc.).
+Methods
 
-**This project gives no support for its [currently unmaintained](https://github.com/OpenHantek/openhantek/issues/277) predecessor [openhantek](https://github.com/OpenHantek/openhantek).**
+29
 
-<p><img alt="Image of main window on linux" width="100%" src="docs/images/screenshot_mainwindow.png"></p>
 
-#### Content
-* [About OpenHantek6022](#about-openhantek6022)
-* [Features](#features)
-* [AC Coupling](#ac-coupling)
-* [Continuous Integration](#continuous-integration)
-* [Building OpenHantek6022 from source](#building-openhantek6022-from-source)
-* [Install Prebuilt Binary Packages](#install-prebuilt-binary-packages)
-* [Run OpenHantek6022](#run-openhantek6022)
-  + [Offset Calibration](#offset-calibration)
-  + [OpenGL Support](#opengl-support)
-  + [USB Access](#usb-access)
-* [Important!](#important)
-* [Specifications, Features, Limitations and Developer Documentation](#specifications-features-limitations-and-developer-documentation)
-* [Contribute](#contribute)
-* [Other DSO Open Source Software](#other-dso-open-source-software)
-* [Other Related Software](#other-related-software)
-* [History](#history)
-* [Donate](#please-help-the-victims-of-the-war)
-<!-- * [Donate for FSF](#donate-for-fsf) -->
+Version
 
-## About OpenHantek6022
-* OH6022 works with digital USB 2 channel scopes that are based on the Cypress EzUSB processor,
-these devices are typically announced as scopes with a max. sample rate of 48 MS/s
-(even if this theoretical rate works not reliable on most systems due to USB protocol overhead).  
-Supported devices:
-  - **Hantek 6022BE** and **6022BL** as well as compatible scopes (e.g. **Voltcraft DSO-2020**).
-  - **SainSmart DDS120** (thx [msiegert](https://github.com/msiegert)) - this device has a different
-  analog front end and uses the
-  [slightly improved sigrok firmware](https://github.com/Ho-Ro/sigrok-firmware-fx2lafw),
-  which has [some limitations](https://sigrok.org/wiki/SainSmart_DDS120/Info#Open-source_firmware_details)
-  compared to the Hantek scopes (see [#69](https://github.com/OpenHantek/OpenHantek6022/issues/69#issuecomment-607341694)).
-* Demo mode is provided by the `-d` or `--demoMode` command line option.
-* Fully supported operating system: Linux; developed under debian stable (currently *trixie*) for amd64 architecture.
-* Raspberry Pi packages (raspbian stable)
-* Compiles under FreeBSD (packaging / installation: work in progress, thx [tspspi](https://github.com/tspspi)).
-* Other operating systems builds: [Windows](docs/images/screenshot_mainwindow_win.png) (mostly untested) & macOS (completely untested).
-  **No support for non-Linux related issues unless a volunteer steps in!**
-* Uses [free open source firmware](https://github.com/Ho-Ro/Hantek6022API), no longer dependent on nonfree Hantek firmware.
-* Extensive [User Manual](docs/OpenHantek6022_User_Manual.pdf) with technical specs and schematics.
+1.0.0
+
+
+Platform
+
+Windows tested
+
+
+
+Speech Analysis Lab provides 29 speech signal analysis methods across five families, with an interactive GUI, a reusable MATLAB analysis engine, comparative plots and exportable numerical reports.
+Analysis methods
+Family	Methods
+Time Domain	STE, ZCR, ACF, AMDF, TEO
+Frequency Domain	FT, DFT, FFT, DCT, PSD
+Time-Frequency	STFT, CWT, DWT, WPT, ST, GST, CQT, SFF
+Cepstral and Parametric	MFCC, LPC, LPCC, PLP, RASTA
+Subspace Analysis	SSA, SVD, PCA, ICA, KLT, EMD
+
+
+**A MATLAB research and teaching workbench for speech signal processing.**
+
+Speech Analysis Lab v1.0 provides 29 analysis methods across five families, with an interactive GUI, a reusable MATLAB analysis engine, comparative plots and exportable numerical reports. It was developed for an academic seminar on speech signal analysis and feature extraction. The interface was inspired by COLEA; no COLEA source code is included.
 
 ## Features
-* Voltage and Spectrum view for all device supported channels.
-* CH1 and CH2 name becomes red when input is clipped (bottom left).
-* Settable probe attenuation factor 1..1000 to accommodate a variety of different probes.
-* Measure and display Vpp, DC (average), AC, RMS and dB (of RMS) values as well as frequency of active channels.
-  Display as *dBV* (0 dBV = 1 V rms), *dBu* (0 dBu = 1 mW @ 600 Ω) or *dBm* (0 dBu = 1 mW @ 50 Ω) can be selected in Oscilloscope/Settings/Analysis.
-* Display the power dissipation for a load resistance of 1..1000 Ω (optional, can be set in Oscilloscope/Settings/Analysis).
-* Display the THD of the signal (optional, can be enabled in Oscilloscope/Settings/Analysis).
-* Show the musical note values and deviation in cent (*twelve equal*, A = 440 Hz) for audio frequencies
-  (optional, can be enabled in Oscilloscope/Settings/Analysis). Useful to tune e.g. your electrical guitar.
-* Math channel arithmetical modes for CH1 and CH2:  
-  CH1+CH2, CH1-CH2, CH2-CH1, CH1*CH2
-* Math channel analog modes for CH1 or CH2:  
-  Square, abs, sign, AC and DC part, linear phase low pass filtering
-* Math channel logical modes for CH1 and CH2:  
-  And, or, xor, equality, comparison
-* Math channel logical modes for CH1 or CH2:  
-  Compare with trigger level
-* Time base 10 ns/div .. 10 s/div.
-* Sample rates 100, 200, 500 S/s, 1, 2, 5, 10, 20, 50, 100, 200, 500 kS/s, 1, 2, 5, 10, 12, 15, 24, 30 MS/s (24 & 30 MS/s in CH1-only mode, 48 MS/s not supported due to unstable USB data streaming).
-* Hardware input gain automatically selected based on vertical sensitivity: 1x (up to ±5 V for 1, 2 or 5 V/div), 2x (up to ±2.5 V for 500 mV/div), 5x (up to ±1 V for 200 mV/div) and 10x (up to ±500 mV for 20 or 50 mV/div).
-* Downsampling (up to 200x) increases resolution and SNR.
-* Calibration output square wave signal frequency can be selected between 32 Hz .. 100 kHz in small steps (*poor person's* signal generator).
-A [little HW modification](docs/HANTEK6022_Frequency_Generator_Modification.pdf) provides a jitter free HW-driven calibration output signal instead of the interrupt driven SW-output.
-* Trigger source: *CH1*, *CH2*, *MATH*
-* Trigger modes: *Normal*, *Auto* and *Single* with green/red status display (top left).
-* Untriggered *Roll* mode can be selected for slow time bases of 200 ms/div .. 10 s/div.
-* Trigger filter *HF* (trigger also on glitches), *Normal* and *LF* (for noisy signals).
-* Display interpolation modes *Off*, *Linear*, *Step* and *Sinc*.
-* Calibration values loaded from eeprom or a model configuration file.
-* Online offset calibration creates a configuration file for persistent data storage.
-* [Calibration program](https://github.com/Ho-Ro/Hantek6022API/blob/main/README.md#create-calibration-values-for-openhantek) to create these values automatically.
-* Digital phosphor effect to notice even short spikes; simple eye-diagram display with alternating trigger slope.
-* Histogram function for voltage channels on right screen margin.
-* A [zoom view](docs/images/screenshot_mainwindow_with_zoom.png) with a freely selectable range.
-* Cursor measurement function for voltage, time, amplitude and frequency.
-* Export of the graphs to JPG, PNG or PDF file or to the printer; data export as CSV or JSON. 
-* Freely configurable colors.
-* Selectable font size and font weight.
-* Automatic adaption of iconset for light and [dark themes](docs/images/screenshot_mainwindow_dark.png).
-* The dock views on the main window can be [customized](https://github.com/OpenHantek/OpenHantek6022/issues/161#issuecomment-799597664) by dragging them around and stacking them.
-  This allows a minimum window size of 800*300 for old laptops or workstation computers.
-* All settings will be saved to a configuration file and loaded again.
-* Localisation available for Chinese, Dutch, French, German, Italian, Polish, Portuguese (Brazilian), Russian, Spanish, Swedish and Ukrainian - [volunteers welcome](openhantek/translations/Translation_HowTo.md)!
 
-## AC Coupling
-A [little HW modification](docs/HANTEK6022_AC_Modification.pdf) adds AC coupling. OpenHantek6022 supports this feature since v2.17-rc5 / FW0204.
+- Select a WAV file, listen to the selected interval, and configure the analysis window.
+- Run a single method, a family of methods, or all 29 methods in one sequential execution.
+- Inspect individual and family-level comparative plots.
+- Export PNG figures (180 dpi), CSV metrics, MATLAB results, and an offline HTML report.
+- Run a reproducible synthetic-signal self-test for selected numerical identities.
+- CPU-based processing, with no external Python or CUDA dependency.
 
-## Continuous Integration
-Every commit triggers a workflow on
-[GitHub Actions](https://github.com/OpenHantek/OpenHantek6022/actions/workflows/build.yml)
-that builds and packages OpenHantek6022 for:
+## Analysis methods
 
-* Linux (`*_amd64.deb`, `*_arm64.deb`, `*.rpm`, `*.tar.gz`)
-* Windows (`*_mingw_x64.zip`, `*_msvc_x64.zip`)
-* macOS - (`*_osx_arm64.dmg`, `*_osx_x86_64.dmg`, `*.tar.gz`)
+| Family | Methods |
+| --- | --- |
+| Time domain | STE, ZCR, ACF, AMDF, TEO |
+| Frequency domain | FT, DFT, FFT, DCT, PSD |
+| Time-frequency and time-scale | STFT, CWT, DWT, WPT, ST, GST, CQT, SFF |
+| Cepstral and parametric | MFCC, LPC, LPCC, PLP, RASTA |
+| Signal decomposition and subspace | SSA, SVD, PCA, ICA, KLT, EMD |
 
-[![GitHub CI](https://github.com/OpenHantek/OpenHantek6022/actions/workflows/build.yml/badge.svg)](https://github.com/OpenHantek/OpenHantek6022/actions/workflows/build.yml)
-This status badge here (and on top) show the build status.
+## Requirements
 
-## Building OpenHantek6022 from source
-The preferred way to run OpenHantek6022 is to build it from source on your system, especially under Linux.
+- MATLAB R2025b (development target; a Windows execution on this release reported all 29 methods computed successfully).
+- A WAV audio file for real-speech analysis.
+- No additional MATLAB toolbox is required by design. Signal Processing Toolbox `resample` is used when available; a base-MATLAB fallback is provided. A toolbox-free installation and other MATLAB releases have not been independently validated.
 
-The easiest way to get an up-to-date working code base is to clone the code from here via
+## Quick start
 
-````git clone https://github.com/OpenHantek/OpenHantek6022.git````
+Download or clone this repository. Open its root folder in MATLAB as the Current Folder, then run:
 
-and then build it locally, for this you will need the following software:
+```matlab
+run_speech_lab
+```
 
-* [CMake 3.12+](https://cmake.org/download/)
-* [Qt 6.2+](https://www1.qt.io/download-open-source/)
-* [FFTW 3+](http://www.fftw.org/) (prebuild files will be downloaded on windows)
-* [libusb-1.0](https://libusb.info/), version >= 1.0.16 (prebuild files will be used on windows)
-* A compiler that supports C++11 - tested with gcc, clang and msvc
+In the GUI, choose **Open WAV**, set the start time and duration, select the methods, and click **RUN SELECTED METHODS**. Open the HTML report or select an individual result for inspection.
 
-We have build instructions available for [Linux](docs/build.md#linux), [Raspberry Pi](docs/build.md#raspberrypi), [FreeBSD](docs/build.md#freebsd), [Apple macOS](docs/build.md#macos) and [Microsoft Windows](docs/build.md#windows).  
-For RPi4 see also [issue #28](https://github.com/OpenHantek/OpenHantek6022/issues/28).
+### Programmatic use
 
-To make building for Linux even easier, I provide two shell scripts:
+```matlab
+cfg = struct('startSec', 0, 'durationSec', 10, 'targetFs', 16000);
+out = speech_lab_engine('your_audio.wav', speech_lab_catalog(), cfg);
+```
 
-* [`LinuxSetup_AsRoot`](LinuxSetup_AsRoot), which installs all build requirements. You only need to call this script once (as root) if you have cloned the project.
-* [`LinuxBuild`](LinuxBuild) configures the build, builds the binary and finally creates the packages (deb, rpm and tgz) that can be installed as described in the next paragraph.
+To run selected methods:
 
-If you make small changes to the local source code, it is sufficient to call `make -j4` or `fakeroot make -j4 package` in the `build` directory.
+```matlab
+out = speech_lab_engine('your_audio.wav', ...
+    {'STE','ACF','STFT','MFCC','PCA'}, cfg);
+disp(out.metrics)
+disp(out.comparisons)
+```
 
-## Install Prebuilt Binary Packages
-* [![Downloads of latest release](https://img.shields.io/github/downloads/OpenHantek/OpenHantek6022/latest/total?color=blue)](https://github.com/OpenHantek/OpenHantek6022/releases/latest)
-Download Linux (Ubuntu 2404 LTS), macOS (13) and Windows (MSVC2022) packages for your convenience from the [Releases](https://github.com/OpenHantek/OpenHantek6022/releases) page.
-* [![Downloads of latest devdrop](https://img.shields.io/github/downloads/OpenHantek/OpenHantek6022/devdrop/total?color=lightblue)](https://github.com/OpenHantek/OpenHantek6022/releases/tag/devdrop)
-If you want to follow ongoing development, packages built from a fairly recent commit are available in the rolling
-[devdrop release](https://github.com/OpenHantek/OpenHantek6022/releases/tag/devdrop).
-Individual features or elements of the GUI may still change.
-* These binary packages are built on stable operating system versions and require an up-to-date system.
-* As I develop on a *Debian stable* system my preferred (native) package format is `*.deb`.
-The program itself and the `*_amd64.deb` package built on my local system is tested for completeness and correctness.
-The precompiled packages are only randomly tested - if at all - and the installation of the `*.rpm` packages is untested.
-* To install the downloaded `*.deb` package, open a terminal window, go to the package directory and enter the command (as root) `apt install ./openhantek_..._amd64.deb`.
-This command will automatically install all dependencies of the program as well.
-* For installation of `*.rpm` packages follow similar rules, e.g. `dnf install ./openhantek-...-1.x86_64.rpm`.
-* The `*.tar.gz` achives contain the same files as the `*.deb` and `*.rpm` packages for quick testing.  
-Do not use for a permanent installation.  
-Do not report any issues about the `*.tar.gz`!
-* Get macOS packages from [macports](https://www.macports.org/ports.php?by=name&substr=openhantek) - thx [ra1nb0w](https://github.com/ra1nb0w).
-* Get [Fedora rpm packages](https://pkgs.org/download/openhantek) - thx [Vascom](https://github.com/Vascom).
-* Windows: unzip `*_msvc_x64.zip` or `*_mingw_x64.zip` and start `OpenHantek.exe`. Both archives are self-contained and need no installation; the MinGW one additionally ships the WinUSB driver files (`driver/`) and the [documentation](docs).
-* Download [(untested) builds from last commit(s)](https://github.com/OpenHantek/OpenHantek6022/actions/workflows/build.yml). Select the preferred `workflow run` and go to `Artifacts`.
+### Reproducible self-test
 
-## Run OpenHantek6022
-On a Linux system start the program via the menu entry *OpenHantek (Digital Storage Oscilloscope)* or from a terminal window as `OpenHantek`.
+```matlab
+speech_lab_selftest
+```
 
-You can explore the look and feel of OpenHantek6022 without the need for real scope hardware by running it from the command line as: `OpenHantek --demoMode`.
+The self-test generates synthetic WAV inputs and a separate `SpeechLab_SelfTest_*` directory containing `selftest_checks.csv`. It checks selected numerical identities, including DFT/FFT agreement, Haar reconstruction, DCT energy conservation, PSD consistency, PCA/KLT eigenvalue agreement and EMD full reconstruction. Run this test in your own environment; a complete passing self-test report has not yet been supplied for the release.
 
-Note: To use the 6022BL in scope mode, make sure the "H/P" button is pressed before plugging in.
+## Outputs
 
-### Using Hantek 6022BL LA Function
-The [Hantek6022BL](https://sigrok.org/wiki/Hantek_6022BL) can either be used as oscilloscope or as logic analyzer,
-but not both at the same time - it is not a mixed-signal-oscilloscope (MSO).
-If you want to use the LA part, then [sigrok](https://sigrok.org) is the way to go, it works (besides Linux) also for MacOS and Windows.
-There is no point in supporting the LA input from OpenHantek.
+| File | Purpose |
+| --- | --- |
+| `00_Waveform.png` and numbered method plots | Individual visual results |
+| `Compare_01.png` to `Compare_05.png` | Family comparisons when corresponding methods are selected |
+| `metrics.csv` | Per-method numerical metrics |
+| `comparisons.csv` | Comparative metrics and interpretation notes |
+| `method_status.csv` | Execution status, runtime and method notes |
+| `analysis_results.mat` | Actual numerical arrays and selected audio segment |
+| `metadata.json` | Analysis settings and input metadata |
+| `report.html` | Offline descriptive report |
+| `diagnostics.txt` | Environment and execution log |
+| `review_bundle.zip` | Plots, tables, report and diagnostic information for review |
 
-### Offset Calibration
-The oscilloscope has quite a large zero point error. To calibrate the offset quickly, simply proceed as follows:
-1. Short-circuit both inputs, e.g. with a 50Ω terminating plug or by short-circuiting the probe inputs.
-2. Activate the menu setting Oscilloscope/Calibrate Offset.
-3. Set a slow timebase of 10..100 ms/div, resulting sample rate is 100..10 kS/s.
-4. Slowly select all voltage settings for CH1 and CH2 one after the other.
-5. Finally deactivate the menu setting Oscilloscope/Calibrate offset.
+Output folders are generated locally and excluded from version control by default. **Do not publicly share raw audio, derived speech data, local paths or diagnostic logs without reviewing privacy and permission requirements.** The current diagnostic output may include a MATLAB license number. The share bundle does not include the original WAV or MAT file, but may contain sensitive derived data and metadata.
 
-The offset correction is now active and is also permanently saved in EEPROM or as an `*.ini` file when switched off.
+## Interpretation and limitations
 
-### OpenGL Support
-OpenHantek6022 uses the *OpenGL* graphics library to display the data. It requires a graphics card that supports
-3D rendering and runs on legacy HW/SW that supports at least *OpenGL* 2.1+ or *OpenGL ES* 1.2+.
-*OpenGL* is selected by default, but if this does not work (i.e. the black scope window shows an error message
-or closes immediately after startup), you can choose the less resource-hungry *OpenGL ES* variant as a fallback
-by starting OpenHantek from the command line as follows: `OpenHantek -e` or `OpenHantek --useGLES`.
+- The FT is a numerical approximation. The matched DFT/FFT comparison uses at most the first 256 samples; the full-segment FFT is also retained. DCT uses at most the first 512 samples.
+- ACF and AMDF produce candidate F0 estimates, not validated voicing labels. Agreement is not accuracy.
+- CWT uses a finite-support, L1-normalized Morlet implementation. DWT and WPT use orthonormal Haar filters. ST/GST and other time-frequency outputs may use sampled grids; grid spacing is not effective resolution.
+- PLP is an educational variant, not a bit-identical implementation of HTK or the original PLP. RASTA operates on log-Bark energy trajectories, not a complete RASTA-PLP pipeline.
+- SVD, PCA and KLT use the same centered 26-band log-Mel matrix. Retained variance is not recognition accuracy.
+- ICA on mono inputs uses delay embedding and is exploratory, not physical multi-speaker separation. The multi-channel implementation assumes instantaneous linear mixing.
+- SSA and EMD use configurable short excerpts. A small full-reconstruction error does not establish correct source or mode separation.
+- The default analysis is 10 seconds, with a target sampling-rate ceiling of 16 kHz, 25 ms frames and a 10 ms hop. Memory limits and decimated display grids are intentional.
+- This project is an educational/research prototype, not a validated speech recognition, clinical analysis, or source separation system. No benchmark superiority is claimed.
 
-Especially on Windows, this option may be necessary to use the program.
+## Repository structure
 
-It has been reported that the MINGW binary build on some Windows systems had problems with the graphical display
-and led to a black screen without traces. In these cases, the switch to the MSVC binary build can help.
+```text
+Speech_Analysis_Lab.m    GUI
+run_speech_lab.m         Entry point
+speech_lab_engine.m      Numerical analysis and export engine
+speech_lab_catalog.m     Method catalog and families
+speech_lab_selftest.m    Synthetic-signal checks
+README.md                English documentation
+README_FA.txt            Persian documentation
+CHANGELOG.md             Release history
+.gitignore               Local output exclusions
+```
 
-Similar [issues](https://github.com/OpenHantek/OpenHantek6022/issues/350) with Linux on ChromeOS (Crostini) can be solved by setting the environment variable `LIBGL_ALWAYS_SOFTWARE=1` when using OpenHantek.
-This could also be a solution for the above MINGW issue, see e.g. [#360](https://github.com/OpenHantek/OpenHantek6022/issues/360)
-and [#388](https://github.com/OpenHantek/OpenHantek6022/issues/388) - not yet confirmed.
+## Selected references
 
-The Raspberry Pi build uses OpenGL ES automatically, check also the [graphics driver setup](docs/build.md#raspberrypi).
+- COLEA, P. C. Loizou: https://ecs.utdallas.edu/loizou/speech/colea.htm (interface inspiration)
+- Stockwell et al. (1996), S-transform: https://doi.org/10.1109/78.492555
+- Generalized S-transform (2025): https://doi.org/10.1371/journal.pone.0317362
+- Davis & Mermelstein (1980), MFCC: https://doi.org/10.1109/TASSP.1980.1163420
+- Hermansky (1990), PLP: https://doi.org/10.1121/1.399423
+- Hermansky & Morgan (1994), RASTA: https://doi.org/10.1109/89.326616
+- Golyandina (2020), SSA: https://doi.org/10.1002/wics.1487
+- Jolliffe & Cadima (2016), PCA: https://doi.org/10.1098/rsta.2015.0202
+- Hyvarinen (1999), FastICA: https://doi.org/10.1109/72.761722
+- Huang et al. (1998), EMD: https://doi.org/10.1098/rspa.1998.0193
 
-### USB Access
-USB access for the device is required (unless using demo mode):
-* Starting with version 3.4.1 the program detects USB disconnections and tries to reconnect instead of terminating with an error.
-* **_Linux/Unix_**  
-You need to copy the file `utils/udev_rules/60-openhantek.rules` to `/etc/udev/rules.d/` or `/usr/lib/udev/rules.d/` and replug your device.
-Note: If OpenHantek is installed from a `*.deb` or `*.rpm` package this file is installed automatically into `/usr/lib/udev/rules.d/`.
-* **_Windows_**  
-__Caution: The original Hantek driver for Windows doesn't work!__  
-__You have to assign the correct WinUSB driver:__
+## Citation and licensing
 
-  - The signed `.inf` file `OpenHantek.inf` for all devices - [provided by VictorEEV](https://www.eevblog.com/forum/testgear/hantek-6022be-20mhz-usb-dso/msg4418107/#msg4418107)
-  and [updated](https://github.com/OpenHantek/OpenHantek6022/pull/323) by [gitguest0](https://github.com/gitguest0) - 
-  is available in the `openhantek_xxx_win_x64.zip` [binary distribution](https://github.com/OpenHantek/OpenHantek6022/releases) in directory `driver`.
-
-  - Right-click on `OpenHantek.inf` and select "install" from the pull-down menu.
-
-  - The Device Manager will show (under "Universal Serial Bus devices") the name and state according to the firmware loaded (e.g. `Hantek 6022BE - Loader`, `Hantek 6022BE - OpenHantek`).
-  The [PulseView/sigrok-cli](https://sigrok.org/) firmware is also recognized (e.g. `Hantek 6022BE - Sigrok`).
-
-  It is recommended to use the `.inf` file, but it is also possible to alternatively use the [**Zadig**](docs/build.md#microsoft-windows-usb-driver-install-with-zadig) tool
-  and follow the good [step-by-step tutorial](docs/OpenHantek6022_zadig_Win10.pdf) provided by [DaPa](https://github.com/DaPa).
-
-## Important!
-The scope doesn't store the firmware permanently in flash or eeprom, it must be uploaded after each power-up and is kept in ram 'til power-down.
-If the scope was used with a different software (old openhantek, sigrok or the windows software) the scope must be unplugged and replugged one-time before using it with OpenHantek6022 to enable the automatic loading of the correct firmware.
-The top line of the program must display the correct firmware version (FW0210).
-
-## Specifications, Features, Limitations and Developer Documentation
-I use this project mainly to explore how DSP software can improve and extend the [limitations](docs/limitations.md)
-of this kind of low level hardware. It would have been easy to spend a few bucks more to buy a powerful scope - but it would be much less fun :)
-Please refer also to the [developer info](docs/developer_info.md).
-
-## Contribute
-We welcome any reported GitHub issue if you have a problem with this software. Send us a pull request for enhancements and fixes. Some random notes:
-   - Read [how to properly contribute to open source projects on GitHub][10].
-   - Create a separate branch other than *main* for your changes. It is not possible to directly commit to main on this repository.
-   - Write [good commit messages][11].
-   - Use the same [coding style and spacing][13] -> install clang-format and use make target: `make format` or execute directly: `clang-format -style=file -i *.cpp *.h`.
-   - It is mandatory that your commits are [Signed-off-by:][12], e.g. use git's command line option `-s` to append it automatically to your commit message:
-     `git commit -s -m 'This is my good	commit message'`
-   - Open a [pull request][14] with a clear title and description.
-   - Read [Add a new device](docs/adddevice.md) if you want to know how to add a device.
-   - We recommend QtCreator as IDE on all platforms. It comes with CMake support, a decent compiler, and Qt out of the box.
-
-[10]: http://gun.io/blog/how-to-github-fork-branch-and-pull-request
-[11]: http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
-[12]: https://github.com/probot/dco/blob/master/README.md
-[13]: http://llvm.org/docs/CodingStandards.html
-[14]: https://help.github.com/articles/using-pull-requests
-
-## Other DSO Open Source Software
-* [Firmware used by OpenHantek and python bindings for 6022BE/BL](https://github.com/Ho-Ro/Hantek6022API)
-* [sigrok](http://www.sigrok.org)
-
-## Other Related Software
-* [HScope for Android](https://www.martinloren.com/hscope/) A one-channel basic version is available free of charge (with in-app purchases).
-
-## History
-The program was initially developed by [David Gräff and others](https://github.com/OpenHantek/openhantek/graphs/contributors)
-on [github.com/OpenHantek/openhantek](https://github.com/OpenHantek/openhantek),
-but David [stopped maintaining](https://github.com/OpenHantek/openhantek/issues/277) the programm in December 2018 and I took over. 
-
-<!--
-## Donate for FSF
-If you really enjoy this project and would like to donate, please give it to the [Free Software Foundation](https://www.fsf.org/).
-Without the FSF, we wouldn't have this [free software](https://www.gnu.org/philosophy/free-sw.html) that we can use today.
--->
-
-# Please Help the Victims of the War!
-**Openhantek6022** is a project where people from all over the world collaborate peacefully, regardless of where they live.
-If you are lucky enough to live in peace, please [**donate**](https://www.icrc.org/en/donate/ukraine) 
-to the *International Committee of the Red Cross*.
-
-![blue-yellow](docs/images/blue-yellow.png)
-
+When citing this software, use the repository owner, project title, release version, year, and repository URL. A formal citation record and software license should be added by the repository owner before inviting third-party reuse. No open-source license is granted by this README.
