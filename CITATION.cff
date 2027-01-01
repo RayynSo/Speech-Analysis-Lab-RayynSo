@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  If you use Speech Analysis Lab in your research, teaching, or publication,
+  please cite this software using the metadata below.
+title: "Speech Analysis Lab"
+version: "1.0.0"
+authors:
+  - family-names: "Soleimani"
+    given-names: "Rayyn"
+repository-code: "https://github.com/RayynSo/Speech-Analysis-Lab-RayynSo"
+url: "https://github.com/RayynSo/Speech-Analysis-Lab-RayynSo"
+keywords:
+  - MATLAB
+  - speech processing
+  - digital signal processing
+  - time-domain analysis
+  - frequency-domain analysis
+  - time-frequency analysis
+  - wavelet transform
+  - MFCC
+  - LPC
+  - feature extraction
+  - signal decomposition
+  - subspace analysis
+abstract: >-
+  Speech Analysis Lab is a MATLAB-based research and educational workbench
+  for speech signal processing. It brings together 29 analysis methods
+  organized into five families: time-domain analysis, frequency-domain
+  analysis, time-frequency and time-scale analysis, cepstral and parametric
+  analysis, and signal decomposition and subspace analysis. The software
+  provides an interactive graphical interface, signal visualization,
+  numerical comparisons, feature extraction, and exportable analysis reports.
